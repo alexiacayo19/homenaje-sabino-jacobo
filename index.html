@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>En memoria de Sabino Germán Jacobo Zeballos</title>
+  <!-- Tailwind CSS para diseño adaptable en laptop y celular -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías clásicas editoriales -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    /* Paleta sobria en blanco, negro y detalles dorados */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            papel: '#faf9f7',
+            blanco: '#ffffff',
+            negro: {
+              puro: '#0c0c0c',
+              tinta: '#141414',
+              carbon: '#1f1f1f',
+            },
+            gris: {
+              texto: '#3d3d3d',
+              suave: '#737373',
+              linea: '#e5e2dc',
+            },
+            dorado: {
+              claro: '#e2cc9c',
+              DEFAULT: '#c2a15f',
+              oscuro: '#98793d',
+            },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Aparición suave de cada sección al bajar por la página */
+    .revelar {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .revelar.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animaciones de la vela conmemorativa */
+    @keyframes llamaViva {
+      0%, 100% {
+        transform: scale(1) rotate(-1.5deg);
+      }
+      33% {
+        transform: scale(1.05, 0.96) rotate(1.5deg);
+      }
+      66% {
+        transform: scale(0.97, 1.06) rotate(-0.8deg);
+      }
+    }
+
+    @keyframes resplandorDorado {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.45;
+      }
+      50% {
+        transform: scale(1.18);
+        opacity: 0.8;
+      }
+    }
+
+    @keyframes particulaAscendente {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.4);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(-95px) translateX(var(--desvio, 12px)) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    .llama-activa {
+      transform-origin: center bottom;
+      animation: llamaViva 2.2s ease-in-out infinite;
+    }
+
+    .aura-activa {
+      animation: resplandorDorado 3s ease-in-out infinite;
+    }
+
+    .chispa-luz {
+      position: absolute;
+      bottom: 42%;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #fff6dc 0%, #c2a15f 65%, transparent 100%);
+      pointer-events: none;
+      animation: particulaAscendente var(--duracion, 3.2s) ease-out forwards;
+    }
+
+    /* Visor ampliado de fotografías */
+    .lightbox-panel {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .lightbox-panel.activo {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  </style>
+</head>
+<body class="bg-papel text-gris-texto font-sans antialiased overflow-x-hidden selection:bg-negro-tinta selection:text-blanco">
+
+  <!-- Barra superior minimalista: solo "En memoria" y su nombre -->
+  <div class="bg-negro-puro text-blanco border-b border-dorado/40">
+    <div class="max-w-5xl mx-auto px-5 py-3.5 text-center">
+      <p class="text-[11px] sm:text-xs uppercase tracking-[0.26em] font-normal text-blanco/90">
+        <span class="text-dorado">En memoria</span>
+        <span class="mx-2.5 text-dorado/60">&bull;</span>
+        <span>Sabino Germán Jacobo Zeballos</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Portada editorial en blanco, negro y dorado -->
+  <header class="bg-blanco border-b border-gris-linea pt-14 pb-16 sm:pt-20 sm:pb-24">
+    <div class="max-w-3xl mx-auto px-5 text-center revelar visible">
+      <p class="text-xs uppercase tracking-[0.28em] text-dorado-oscuro mb-4">
+        En memoria
+      </p>
+
+      <h1 class="font-serif text-4xl sm:text-6xl font-semibold text-negro-puro tracking-tight leading-[1.08] mb-5">
+        Sabino Germán<br class="sm:hidden" /> Jacobo Zeballos
+      </h1>
+
+      <div class="w-16 h-px bg-dorado mx-auto mb-5"></div>
+
+      <p class="text-sm sm:text-base text-gris-suave font-light mb-1.5">
+        90 años de vida &bull; Fallecido el 10 de junio de 2022
+      </p>
+      <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-negro-tinta/70 mb-10">
+        Caylloma &ndash; Majes, Arequipa, Perú
+      </p>
+
+      <!-- Retrato principal con marco fino en negro y borde dorado interior -->
+      <div class="max-w-[340px] sm:max-w-[390px] mx-auto">
+        <div
+          class="p-2.5 sm:p-3 bg-negro-tinta border border-dorado/60 shadow-[0_24px_60px_rgba(12,12,12,0.16)] cursor-pointer group transition-transform duration-500 hover:-translate-y-1"
+          role="button"
+          tabindex="0"
+          aria-label="Ver fotografía principal en tamaño completo"
+          onclick="abrirLightbox(0)"
+          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirLightbox(0);}"
+        >
+          <div class="aspect-[4/5] w-full overflow-hidden bg-negro-carbon border border-dorado/30">
+            <img
+              id="imgPortada"
+              alt="Retrato de Sabino Germán Jacobo Zeballos"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            />
+          </div>
+        </div>
+      </div>
+
+      <p class="font-serif italic text-xl sm:text-2xl text-negro-tinta/85 max-w-xl mx-auto mt-10 leading-relaxed">
+        “Quien vive con nobleza y cariño deja una huella que el tiempo no borra.”
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Semblanza -->
+    <section class="py-16 sm:py-24">
+      <div class="max-w-4xl mx-auto px-5">
+        <div class="text-center mb-12 revelar">
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-negro-puro">
+            Su historia
+          </h2>
+          <div class="w-12 h-px bg-dorado mx-auto mt-3.5"></div>
+        </div>
+
+        <!-- Texto limpio sin negritas internas -->
+        <article class="bg-blanco border border-gris-linea border-t-2 border-t-negro-puro px-6 py-8 sm:px-12 sm:py-12 shadow-sm revelar">
+          <div class="space-y-5 text-[15px] sm:text-base leading-8 text-gris-texto font-normal text-left sm:text-justify">
+            <p>
+              Sabino Germán Jacobo Zeballos, natural de la provincia de Caylloma, en Arequipa, vivió noventa años dedicados al trabajo honrado y a su familia. Era un hombre trabajador al que le gustaba mucho la chacra y las huertas, cultivar la tierra, cuidar sus plantitas y atender a los animales del campo. También disfrutaba con especial alegría las fiestas del 28 de julio.
+            </p>
+            <p>
+              Todos los que lo conocían le tenían una gran estima. Fue un hombre noble, cariñoso y muy desprendido, siempre dispuesto a compartir lo que tenía y a recibir a los suyos con tranquilidad y buen corazón.
+            </p>
+            <p>
+              Su única hija fue Ceberina Jacobo, y junto a ella creció una familia que llenó sus días de sentido. Nada lo hacía más feliz que estar reunido con los suyos, especialmente rodeado de sus cuatro nietas, a quienes amaba profundamente, y de sus bisnietos, con quienes compartió paseos, celebraciones y abrazos que permanecen en la memoria de todos.
+            </p>
+          </div>
+
+          <!-- Su frase más recordada -->
+          <div class="mt-10 pt-8 border-t border-gris-linea text-center">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-dorado-oscuro mb-2">
+              La frase que siempre decía
+            </p>
+            <p class="font-serif italic text-3xl sm:text-4xl text-negro-puro">
+              “No me den cólera”
+            </p>
+            <p class="text-sm text-gris-suave mt-2.5 max-w-md mx-auto">
+              Una expresión suya que hoy toda la familia recuerda con cariño y una sonrisa.
+            </p>
+          </div>
+        </article>
+
+        <!-- Cuatro fotografías con solo descripción (sin títulos) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-7 mt-12">
+          <div class="bg-blanco border border-gris-linea shadow-sm overflow-hidden flex flex-col revelar">
+            <div
+              class="aspect-[4/3] w-full overflow-hidden bg-negro-carbon cursor-pointer group"
+              role="button"
+              tabindex="0"
+              aria-label="Ampliar fotografía en el campo"
+              onclick="abrirLightboxPilar(0)"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirLightboxPilar(0);}"
+            >
+              <img
+                id="imgPilarCampo"
+                alt="Sabino Germán Jacobo Zeballos en el campo"
+                class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+            </div>
+            <div class="p-6 border-t border-dorado/30 flex-1 flex items-center">
+              <p class="text-sm sm:text-[15px] text-gris-texto leading-7">
+                Hombre trabajador de la chacra y las huertas, disfrutaba cuidar sus plantitas y a los animales del campo, y celebraba con entusiasmo cada 28 de julio.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-blanco border border-gris-linea shadow-sm overflow-hidden flex flex-col revelar">
+            <div
+              class="aspect-[4/3] w-full overflow-hidden bg-negro-carbon cursor-pointer group"
+              role="button"
+              tabindex="0"
+              aria-label="Ampliar retrato de Sabino Germán"
+              onclick="abrirLightboxPilar(1)"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirLightboxPilar(1);}"
+            >
+              <img
+                id="imgPilarNoble"
+                alt="Retrato de Sabino Germán Jacobo Zeballos"
+                class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+            </div>
+            <div class="p-6 border-t border-dorado/30 flex-1 flex items-center">
+              <p class="text-sm sm:text-[15px] text-gris-texto leading-7">
+                Todos los que lo conocían le tenían gran estima por ser un hombre noble, cariñoso y desprendido, siempre dispuesto a dar sin pedir nada a cambio.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-blanco border border-gris-linea shadow-sm overflow-hidden flex flex-col revelar">
+            <div
+              class="aspect-[4/3] w-full overflow-hidden bg-negro-carbon cursor-pointer group"
+              role="button"
+              tabindex="0"
+              aria-label="Ampliar fotografía con sus cuatro nietas"
+              onclick="abrirLightboxPilar(2)"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirLightboxPilar(2);}"
+            >
+              <img
+                id="imgPilarNietas"
+                alt="Sabino Germán Jacobo Zeballos junto a sus cuatro nietas"
+                class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+            </div>
+            <div class="p-6 border-t border-dorado/30 flex-1 flex items-center">
+              <p class="text-sm sm:text-[15px] text-gris-texto leading-7">
+                Amaba profundamente a sus cuatro nietas; estar alrededor de ellas era su mayor felicidad y cada gesto hacia ellas nacía del cariño más sincero.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-blanco border border-gris-linea shadow-sm overflow-hidden flex flex-col revelar">
+            <div
+              class="aspect-[4/3] w-full overflow-hidden bg-negro-carbon cursor-pointer group"
+              role="button"
+              tabindex="0"
+              aria-label="Ampliar fotografía con toda la familia"
+              onclick="abrirLightboxPilar(3)"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirLightboxPilar(3);}"
+            >
+              <img
+                id="imgPilarFamilia"
+                alt="Sabino Germán Jacobo Zeballos reunido con toda su familia"
+                class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+            </div>
+            <div class="p-6 border-t border-dorado/30 flex-1 flex items-center">
+              <p class="text-sm sm:text-[15px] text-gris-texto leading-7">
+                Le gustaba mucho estar en familia, compartir las tardes en el campo y reunir a todos en las celebraciones que hoy se guardan como tesoros.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Anécdota especial: El árbol de pacay -->
+    <section class="bg-negro-tinta text-blanco py-16 sm:py-24 border-y border-dorado/35">
+      <div class="max-w-3xl mx-auto px-5 text-center revelar">
+        <p class="text-[11px] uppercase tracking-[0.26em] text-dorado mb-3">
+          Un recuerdo inolvidable
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-blanco mb-6">
+          El árbol de pacay en la parcela
+        </h2>
+        <div class="w-12 h-px bg-dorado/70 mx-auto mb-8"></div>
+        <p class="text-[15px] sm:text-base leading-8 text-blanco/80 font-light">
+          Entre los recuerdos que más atesora la familia está el cariño con el que cuidaba el árbol de pacay en la parcela. Lo regaba y vigilaba con paciencia en cada temporada porque sabía que era la fruta favorita de sus nietas. En ese gesto sencillo se reflejaba todo lo que era: un hombre noble que demostraba su amor cuidando aquello que hacía felices a los suyos.
+        </p>
+      </div>
+    </section>
+
+    <!-- Su familia -->
+    <section class="py-16 sm:py-24 bg-blanco border-b border-gris-linea">
+      <div class="max-w-4xl mx-auto px-5">
+        <div class="text-center mb-12 revelar">
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-negro-puro">
+            Su familia
+          </h2>
+          <div class="w-12 h-px bg-dorado mx-auto mt-3.5"></div>
+        </div>
+
+        <div class="space-y-8">
+          <!-- Su única hija -->
+          <div class="border border-gris-linea bg-papel px-6 py-7 text-center revelar">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-dorado-oscuro mb-2">
+              Su única hija
+            </p>
+            <p class="font-serif text-2xl sm:text-3xl font-semibold text-negro-puro">
+              Ceberina Jacobo
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+            <!-- Sus cuatro nietas -->
+            <div class="border border-gris-linea border-t-2 border-t-dorado bg-papel p-7 sm:p-8 revelar">
+              <h3 class="font-serif text-2xl font-semibold text-negro-puro text-center mb-6">
+                Sus nietas
+              </h3>
+              <ul class="space-y-3 text-center text-[15px] text-gris-texto">
+                <li class="py-2 border-b border-gris-linea/80">Lisbeth Ccasa Jacobo</li>
+                <li class="py-2 border-b border-gris-linea/80">Fiorella Ccasa Jacobo</li>
+                <li class="py-2 border-b border-gris-linea/80">Cecil Ccasa Jacobo</li>
+                <li class="py-2">Lilian Ccasa Jacobo</li>
+              </ul>
+            </div>
+
+            <!-- Sus cinco bisnietos -->
+            <div class="border border-gris-linea border-t-2 border-t-negro-puro bg-papel p-7 sm:p-8 revelar">
+              <h3 class="font-serif text-2xl font-semibold text-negro-puro text-center mb-6">
+                Sus bisnietos
+              </h3>
+              <ul class="space-y-3 text-center text-[15px] text-gris-texto">
+                <li class="py-2 border-b border-gris-linea/80">Alexia Cayo Ccasa</li>
+                <li class="py-2 border-b border-gris-linea/80">Rodrigo Vizcarra Ccasa</li>
+                <li class="py-2 border-b border-gris-linea/80">Xiomara Cayo Ccasa</li>
+                <li class="py-2 border-b border-gris-linea/80">Lhuana Vizcarra Ccasa</li>
+                <li class="py-2">Khaleesi Portugal Ccasa</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video de cumpleaños -->
+    <section class="py-16 sm:py-24 bg-papel border-b border-gris-linea">
+      <div class="max-w-3xl mx-auto px-5">
+        <div class="text-center mb-10 revelar">
+          <p class="text-[11px] uppercase tracking-[0.24em] text-dorado-oscuro mb-2">
+            Un momento especial
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-negro-puro">
+            Cantándole feliz cumpleaños
+          </h2>
+          <div class="w-12 h-px bg-dorado mx-auto mt-3.5"></div>
+        </div>
+
+        <div class="p-2.5 sm:p-3 bg-negro-tinta border border-dorado/50 shadow-[0_20px_50px_rgba(12,12,12,0.14)] revelar">
+          <div id="marcoVideo" class="relative w-full aspect-video bg-negro-puro overflow-hidden flex items-center justify-center">
+            <video
+              id="videoCumpleanos"
+              controls
+              playsinline
+              preload="metadata"
+              poster="fotos/foto9.jpg"
+              class="w-full h-full object-contain bg-negro-puro"
+            >
+              <source src="fotos/cumpleanos.mp4" type="video/mp4" />
+              Tu navegador no permite reproducir este video.
+            </video>
+
+            <!-- Aviso elegante solo visible si aún no se subió fotos/cumpleanos.mp4 -->
+            <div
+              id="respaldoVideo"
+              class="hidden absolute inset-0 bg-negro-tinta/95 flex flex-col items-center justify-center text-center px-6 py-8"
+            >
+              <div class="w-14 h-14 rounded-full border border-dorado/60 flex items-center justify-center mb-4">
+                <svg class="w-5 h-5 text-dorado ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </div>
+              <p class="font-serif text-2xl text-blanco mb-2">
+                Video de cumpleaños
+              </p>
+              <p class="text-xs sm:text-sm text-blanco/70 max-w-sm leading-relaxed">
+                Aquí se reproducirá el video cantándole feliz cumpleaños al subir el archivo fotos/cumpleanos.mp4 en GitHub.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería de recuerdos (sin descripciones debajo) -->
+    <section class="py-16 sm:py-24 bg-blanco border-b border-gris-linea">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="text-center mb-12 revelar">
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-negro-puro">
+            Galería de recuerdos
+          </h2>
+          <div class="w-12 h-px bg-dorado mx-auto mt-3.5"></div>
+          <p class="text-sm text-gris-suave mt-4">
+            Toca cualquier fotografía para verla en tamaño completo.
+          </p>
+        </div>
+
+        <div id="contenedorGaleria" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          <!-- Las 10 fotografías se cargan sin texto inferior -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Mensajes y vela conmemorativa -->
+    <section class="py-16 sm:py-24 bg-papel">
+      <div class="max-w-5xl mx-auto px-5">
+        <div class="text-center mb-12 revelar">
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-negro-puro">
+            Palabras en su memoria
+          </h2>
+          <div class="w-12 h-px bg-dorado mx-auto mt-3.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <blockquote class="bg-blanco border border-gris-linea p-8 flex flex-col justify-between shadow-sm revelar">
+            <p class="font-serif italic text-xl text-negro-tinta leading-relaxed">
+              “Tus manos trabajaron la tierra con paciencia, pero tu mayor obra fue el cariño sincero que dejaste en toda tu familia.”
+            </p>
+            <div class="w-8 h-px bg-dorado mt-6"></div>
+          </blockquote>
+
+          <blockquote class="bg-negro-tinta text-blanco border border-dorado/40 p-8 flex flex-col justify-between shadow-md revelar">
+            <p class="font-serif italic text-xl text-blanco leading-relaxed">
+              “Sigues presente en cada reunión familiar, en la calma del campo, en el árbol de pacay y en la sonrisa de tus nietas y bisnietos.”
+            </p>
+            <div class="w-8 h-px bg-dorado mt-6"></div>
+          </blockquote>
+
+          <blockquote class="bg-blanco border border-gris-linea p-8 flex flex-col justify-between shadow-sm revelar">
+            <p class="font-serif italic text-xl text-negro-tinta leading-relaxed">
+              “Gracias por tu nobleza, por tu corazón desprendido y por enseñarnos el valor de caminar unidos en familia.”
+            </p>
+            <div class="w-8 h-px bg-dorado mt-6"></div>
+          </blockquote>
+        </div>
+
+        <!-- Vela conmemorativa con animación dorada -->
+        <div class="mt-14 max-w-xl mx-auto bg-negro-tinta text-blanco border border-dorado/45 px-6 py-10 sm:px-10 text-center shadow-lg relative overflow-hidden revelar">
+          <!-- Contenedor de chispas doradas ascendentes -->
+          <div id="contenedorChispas" class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true"></div>
+
+          <div class="relative z-10">
+            <div class="relative flex justify-center items-center h-28 mb-4">
+              <!-- Halo de luz dorada al encender -->
+              <div
+                id="auraVela"
+                class="absolute w-28 h-28 rounded-full opacity-0 transition-opacity duration-700 pointer-events-none"
+                style="background: radial-gradient(circle, rgba(226, 204, 156, 0.45) 0%, rgba(194, 161, 95, 0.16) 45%, transparent 72%);"
+              ></div>
+
+              <!-- Vela minimalista en blanco, negro y dorado -->
+              <svg class="relative w-16 h-24" viewBox="0 0 64 92" fill="none" aria-hidden="true">
+                <!-- Llama -->
+                <g id="llamaVela" class="transition-opacity duration-700 opacity-20">
+                  <path
+                    d="M32 6C32 6 22 19 22 27.5C22 33 26.5 37.5 32 37.5C37.5 37.5 42 33 42 27.5C42 19 32 6 32 6Z"
+                    fill="#c2a15f"
+                  />
+                  <path
+                    d="M32 15C32 15 26.5 23 26.5 28C26.5 31 29 33.5 32 33.5C35 33.5 37.5 31 37.5 28C37.5 23 32 15 32 15Z"
+                    fill="#fff6dc"
+                  />
+                </g>
+                <!-- Pabilo -->
+                <line x1="32" y1="37" x2="32" y2="43" stroke="#e2cc9c" stroke-width="1.8" stroke-linecap="round" />
+                <!-- Cuerpo de la vela -->
+                <rect x="20" y="43" width="24" height="39" rx="2" fill="#faf9f7" stroke="#c2a15f" stroke-width="1.4" />
+                <path d="M20 51C25 54 31 48 36 52C40 55 44 50 44 50" stroke="#e5e2dc" stroke-width="1.4" stroke-linecap="round" />
+                <!-- Base dorada -->
+                <path d="M13 84H51" stroke="#c2a15f" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <h3 class="font-serif text-3xl font-semibold text-blanco mb-2">
+              Una luz en su memoria
+            </h3>
+            <p id="estadoVela" class="text-sm text-blanco/75 mb-7 max-w-md mx-auto leading-relaxed">
+              Enciende una vela simbólica como muestra de cariño y recuerdo hacia Sabino Germán.
+            </p>
+            <button
+              id="btnVela"
+              type="button"
+              onclick="encenderVela()"
+              class="inline-flex items-center justify-center px-7 py-3 bg-blanco text-negro-puro border border-dorado text-xs sm:text-sm uppercase tracking-[0.18em] font-medium hover:bg-dorado hover:text-negro-puro active:scale-[0.98] transition-all duration-300 cursor-pointer"
+            >
+              Encender una vela
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página sobrio en negro y dorado -->
+  <footer class="bg-negro-puro text-blanco border-t border-dorado/45 py-14 px-5 text-center">
+    <div class="max-w-2xl mx-auto">
+      <div class="w-10 h-px bg-dorado mx-auto mb-6"></div>
+      <p class="font-serif italic text-2xl sm:text-3xl text-blanco leading-snug mb-5">
+        “Su recuerdo permanece vivo en la tierra que amó, en el árbol de pacay y en el cariño de toda su familia.”
+      </p>
+      <p class="text-xs uppercase tracking-[0.24em] text-dorado">
+        Con amor y gratitud eterna &bull; Familia Jacobo
+      </p>
+      <p class="text-[11px] text-blanco/45 mt-3">
+        Sabino Germán Jacobo Zeballos &bull; Caylloma – Majes, Arequipa &bull; 10 de junio de 2022
+      </p>
+    </div>
+  </footer>
+
+  <!-- Visor ampliado de fotografías (con teclado, botones y gestos táctiles) -->
+  <div
+    id="lightbox"
+    class="lightbox-panel fixed inset-0 z-50 bg-negro-puro/95 flex items-center justify-center p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Visor de fotografías"
+    onclick="cerrarAlHacerClicFuera(event)"
+  >
+    <button
+      type="button"
+      class="fixed top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-blanco/10 hover:bg-dorado/30 border border-dorado/40 text-blanco text-2xl leading-none flex items-center justify-center transition-colors cursor-pointer"
+      aria-label="Cerrar visor"
+      onclick="cerrarLightbox()"
+    >
+      &times;
+    </button>
+
+    <div class="w-full max-w-4xl flex flex-col items-center gap-4">
+      <div class="w-full flex items-center justify-center">
+        <img
+          id="lightboxImg"
+          src=""
+          alt="Fotografía conmemorativa"
+          class="max-w-full max-h-[75vh] object-contain border border-dorado/35 bg-negro-tinta shadow-2xl"
+        />
+      </div>
+
+      <span id="lightboxContador" class="text-xs tracking-[0.24em] uppercase text-dorado-claro"></span>
+
+      <div class="flex items-center gap-3">
+        <button
+          type="button"
+          onclick="cambiarFoto(-1)"
+          class="px-5 py-2.5 bg-blanco/10 hover:bg-dorado/25 border border-dorado/35 text-blanco text-xs uppercase tracking-[0.16em] transition-colors cursor-pointer"
+        >
+          &larr; Anterior
+        </button>
+        <button
+          type="button"
+          onclick="cambiarFoto(1)"
+          class="px-5 py-2.5 bg-blanco/10 hover:bg-dorado/25 border border-dorado/35 text-blanco text-xs uppercase tracking-[0.16em] transition-colors cursor-pointer"
+        >
+          Siguiente &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Lista de las 10 fotografías de la galería.
+     */
+    const recuerdos = [
+      { src: "fotos/foto1.jpg", alt: "Fotografía conmemorativa 1 de Sabino Germán Jacobo Zeballos" },
+      { src: "fotos/foto2.jpg", alt: "Fotografía conmemorativa 2 de Sabino Germán Jacobo Zeballos" },
+      { src: "fotos/foto3.jpg", alt: "Fotografía conmemorativa 3 de Sabino Germán Jacobo Zeballos" },
+      { src: "fotos/foto4.jpg", alt: "Fotografía conmemorativa 4 de Sabino Germán Jacobo Zeballos" },
+      { src: "fotos/foto5.jpg", alt: "Fotografía conmemorativa 5 de Sabino Germán Jacobo Zeballos" },
+      { src: "fotos/foto6.jpg", alt: "Fotografía conmemorativa 6 de Sabino Germán Jacobo Zeballos" },
+      { src: "fotos/foto7.jpg", alt: "Fotografía conmemorativa 7 de Sabino Germán Jacobo Zeballos" },
+      { src: "fotos/foto8.jpg", alt: "Fotografía conmemorativa 8 de Sabino Germán Jacobo Zeballos" },
+      { src: "fotos/foto9.jpg", alt: "Fotografía conmemorativa 9 de Sabino Germán Jacobo Zeballos" },
+      { src: "fotos/foto10.jpg", alt: "Fotografía conmemorativa 10 de Sabino Germán Jacobo Zeballos" }
+    ];
+
+    /**
+     * Cuatro fotografías de la sección principal.
+     */
+    const fotosPilares = [
+      {
+        id: "imgPilarCampo",
+        src: "fotos/campo.jpg",
+        etiqueta: "En el campo",
+        alt: "Sabino Germán Jacobo Zeballos en el campo"
+      },
+      {
+        id: "imgPilarNoble",
+        src: "fotos/noble.jpg",
+        etiqueta: "Retrato",
+        alt: "Retrato de Sabino Germán Jacobo Zeballos"
+      },
+      {
+        id: "imgPilarNietas",
+        src: "fotos/nietas.jpg",
+        etiqueta: "Con sus cuatro nietas",
+        alt: "Sabino Germán Jacobo Zeballos junto a sus cuatro nietas"
+      },
+      {
+        id: "imgPilarFamilia",
+        src: "fotos/familia.jpg",
+        etiqueta: "Todos en familia",
+        alt: "Sabino Germán Jacobo Zeballos reunido con toda su familia"
+      }
+    ];
+
+    let listaActiva = recuerdos;
+    let indiceActual = 0;
+    let toqueInicioX = 0;
+    let intervaloChispas = null;
+
+    /**
+     * Respaldo visual elegante en blanco, negro y dorado para la vista previa
+     * mientras no existan los archivos locales en la carpeta fotos/.
+     */
+    function crearRespaldoSVG(rutaArchivo, tituloVista) {
+      const esc = (str) =>
+        String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+          <rect width="800" height="600" fill="#181818" />
+          <rect x="28" y="28" width="744" height="544" fill="none" stroke="#c2a15f" stroke-opacity="0.45" stroke-width="1.2" />
+          <circle cx="400" cy="245" r="50" fill="none" stroke="#c2a15f" stroke-opacity="0.55" stroke-width="1.2" />
+          <path d="M376 260 L394 238 L409 252 L419 242 L430 260 Z" fill="#c2a15f" fill-opacity="0.7" />
+          <circle cx="389" cy="232" r="5" fill="#faf9f7" fill-opacity="0.75" />
+          <line x1="330" y1="330" x2="470" y2="330" stroke="#c2a15f" stroke-opacity="0.45" stroke-width="1" />
+          <text x="400" y="372" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#faf9f7">
+            ${esc(tituloVista)}
+          </text>
+          <text x="400" y="406" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#a3a3a3">
+            ${esc(rutaArchivo)}
+          </text>
+        </svg>
+      `.trim();
+
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    /**
+     * Aplica el respaldo visual sin causar bucles de error.
+     */
+    function aplicarRespaldoSVG(elementoImg, rutaArchivo, tituloVista) {
+      try {
+        elementoImg.onerror = null;
+        elementoImg.src = crearRespaldoSVG(rutaArchivo, tituloVista);
+      } catch (error) {
+        console.error("Error al aplicar respaldo visual:", error);
+      }
+    }
+
+    /**
+     * Carga la fotografía de portada.
+     */
+    function inicializarPortada() {
+      try {
+        const imgPortada = document.getElementById("imgPortada");
+        if (!imgPortada || recuerdos.length === 0) return;
+
+        const portada = recuerdos[0];
+        imgPortada.onerror = function () {
+          aplicarRespaldoSVG(this, portada.src, "Retrato principal");
+        };
+        imgPortada.src = portada.src;
+      } catch (error) {
+        console.error("Error al inicializar la portada:", error);
+      }
+    }
+
+    /**
+     * Carga las cuatro fotografías descriptivas.
+     */
+    function inicializarPilares() {
+      try {
+        fotosPilares.forEach((pilar) => {
+          const img = document.getElementById(pilar.id);
+          if (!img) return;
+          img.onerror = function () {
+            aplicarRespaldoSVG(this, pilar.src, pilar.etiqueta);
+          };
+          img.src = pilar.src;
+        });
+      } catch (error) {
+        console.error("Error al inicializar las fotografías:", error);
+      }
+    }
+
+    /**
+     * Muestra el respaldo del video únicamente si fotos/cumpleanos.mp4 aún no está disponible.
+     */
+    function inicializarVideo() {
+      try {
+        const video = document.getElementById("videoCumpleanos");
+        const respaldo = document.getElementById("respaldoVideo");
+        if (!video || !respaldo) return;
+
+        const mostrarRespaldo = () => {
+          respaldo.classList.remove("hidden");
+        };
+
+        const fuente = video.querySelector("source");
+        if (fuente) {
+          fuente.addEventListener("error", mostrarRespaldo);
+        }
+        video.addEventListener("error", mostrarRespaldo);
+        video.addEventListener("loadeddata", () => {
+          respaldo.classList.add("hidden");
+        });
+      } catch (error) {
+        console.error("Error al inicializar el video:", error);
+      }
+    }
+
+    /**
+     * Renderiza las 10 fotografías de la galería limpias y sin descripciones debajo.
+     */
+    function renderizarGaleria() {
+      try {
+        const contenedor = document.getElementById("contenedorGaleria");
+        if (!contenedor) return;
+
+        contenedor.innerHTML = "";
+
+        recuerdos.forEach((item, indice) => {
+          const tarjeta = document.createElement("div");
+          tarjeta.className =
+            "group p-2 bg-papel border border-gris-linea hover:border-dorado transition-all duration-500 cursor-pointer hover:-translate-y-1 shadow-sm hover:shadow-md revelar";
+          tarjeta.setAttribute("role", "button");
+          tarjeta.setAttribute("tabindex", "0");
+          tarjeta.setAttribute("aria-label", `Abrir fotografía ${indice + 1}`);
+          tarjeta.onclick = () => abrirLightbox(indice);
+          tarjeta.onkeydown = (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              abrirLightbox(indice);
+            }
+          };
+
+          const marco = document.createElement("div");
+          marco.className = "aspect-[4/3] w-full overflow-hidden bg-negro-carbon";
+
+          const img = document.createElement("img");
+          img.alt = item.alt;
+          img.loading = "lazy";
+          img.className = "w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]";
+          img.onerror = function () {
+            aplicarRespaldoSVG(this, item.src, `Recuerdo ${indice + 1}`);
+          };
+          img.src = item.src;
+
+          marco.appendChild(img);
+          tarjeta.appendChild(marco);
+          contenedor.appendChild(tarjeta);
+        });
+      } catch (error) {
+        console.error("Error al renderizar la galería:", error);
+      }
+    }
+
+    /**
+     * Visor ampliado (Lightbox).
+     */
+    function mostrarFotoEnLightbox() {
+      try {
+        if (!listaActiva || indiceActual < 0 || indiceActual >= listaActiva.length) return;
+        const item = listaActiva[indiceActual];
+
+        const lightbox = document.getElementById("lightbox");
+        const img = document.getElementById("lightboxImg");
+        const contador = document.getElementById("lightboxContador");
+        if (!lightbox || !img || !contador) return;
+
+        const tituloRespaldo = item.etiqueta ? item.etiqueta : `Recuerdo ${indiceActual + 1}`;
+        img.onerror = function () {
+          aplicarRespaldoSVG(this, item.src, tituloRespaldo);
+        };
+        img.src = item.src;
+        img.alt = item.alt;
+        contador.textContent = `${indiceActual + 1} / ${listaActiva.length}`;
+
+        lightbox.classList.add("activo");
+        document.body.style.overflow = "hidden";
+      } catch (error) {
+        console.error("Error al mostrar fotografía:", error);
+      }
+    }
+
+    function abrirLightbox(indice) {
+      listaActiva = recuerdos;
+      indiceActual = indice;
+      mostrarFotoEnLightbox();
+    }
+
+    function abrirLightboxPilar(indice) {
+      listaActiva = fotosPilares;
+      indiceActual = indice;
+      mostrarFotoEnLightbox();
+    }
+
+    function cambiarFoto(direccion) {
+      try {
+        if (!listaActiva || listaActiva.length === 0) return;
+        indiceActual = (indiceActual + direccion + listaActiva.length) % listaActiva.length;
+        mostrarFotoEnLightbox();
+      } catch (error) {
+        console.error("Error al cambiar de fotografía:", error);
+      }
+    }
+
+    function cerrarLightbox() {
+      const lightbox = document.getElementById("lightbox");
+      if (!lightbox) return;
+      lightbox.classList.remove("activo");
+      document.body.style.overflow = "";
+    }
+
+    function cerrarAlHacerClicFuera(evento) {
+      if (evento.target && evento.target.id === "lightbox") {
+        cerrarLightbox();
+      }
+    }
+
+    /**
+     * Genera chispas doradas suaves ascendiendo desde la vela encendida.
+     */
+    function crearChispaDorada() {
+      const contenedor = document.getElementById("contenedorChispas");
+      if (!contenedor) return;
+
+      const chispa = document.createElement("span");
+      const tamano = (Math.random() * 4 + 2.5).toFixed(1);
+      const izquierda = (42 + Math.random() * 16).toFixed(1);
+      const desvio = ((Math.random() - 0.5) * 70).toFixed(0) + "px";
+      const duracion = (2.6 + Math.random() * 2).toFixed(2) + "s";
+
+      chispa.className = "chispa-luz";
+      chispa.style.width = `${tamano}px`;
+      chispa.style.height = `${tamano}px`;
+      chispa.style.left = `${izquierda}%`;
+      chispa.style.setProperty("--desvio", desvio);
+      chispa.style.setProperty("--duracion", duracion);
+
+      contenedor.appendChild(chispa);
+      setTimeout(() => {
+        if (chispa.parentNode) chispa.parentNode.removeChild(chispa);
+      }, 4800);
+    }
+
+    function iniciarAnimacionChispas() {
+      for (let i = 0; i < 8; i++) {
+        setTimeout(crearChispaDorada, i * 160);
+      }
+      if (!intervaloChispas) {
+        intervaloChispas = setInterval(crearChispaDorada, 650);
+      }
+    }
+
+    /**
+     * Actualiza la vela conmemorativa con llama viva, resplandor y partículas de luz.
+     */
+    function actualizarEstadoVela(encendida) {
+      const llama = document.getElementById("llamaVela");
+      const aura = document.getElementById("auraVela");
+      const estado = document.getElementById("estadoVela");
+      const btn = document.getElementById("btnVela");
+      if (!llama || !aura || !estado || !btn) return;
+
+      if (encendida) {
+        llama.classList.remove("opacity-20");
+        llama.classList.add("opacity-100", "llama-activa");
+        aura.classList.remove("opacity-0");
+        aura.classList.add("opacity-100", "aura-activa");
+        estado.textContent =
+          "Una luz permanece encendida en honor a Sabino Germán Jacobo Zeballos. Que su recuerdo brille siempre.";
+        btn.textContent = "Vela encendida en su honor";
+        btn.classList.remove("bg-blanco", "text-negro-puro");
+        btn.classList.add("bg-dorado", "text-negro-puro");
+        iniciarAnimacionChispas();
+      }
+    }
+
+    function encenderVela() {
+      try {
+        actualizarEstadoVela(true);
+        localStorage.setItem("vela_sabino_jacobo", "encendida");
+      } catch (error) {
+        actualizarEstadoVela(true);
+      }
+    }
+
+    /**
+     * Aparición suave de elementos al desplazarse por la página.
+     */
+    function configurarAnimacionesScroll() {
+      try {
+        const elementos = document.querySelectorAll(".revelar");
+        if (!("IntersectionObserver" in window)) {
+          elementos.forEach((el) => el.classList.add("visible"));
+          return;
+        }
+
+        const observador = new IntersectionObserver(
+          (entradas) => {
+            entradas.forEach((entrada) => {
+              if (entrada.isIntersecting) {
+                entrada.target.classList.add("visible");
+                observador.unobserve(entrada.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+
+        elementos.forEach((el) => observador.observe(el));
+      } catch (error) {
+        document.querySelectorAll(".revelar").forEach((el) => el.classList.add("visible"));
+      }
+    }
+
+    /**
+     * Atajos de teclado y gestos táctiles en celular para el visor.
+     */
+    function configurarEventosVisor() {
+      document.addEventListener("keydown", (e) => {
+        const lightbox = document.getElementById("lightbox");
+        if (!lightbox || !lightbox.classList.contains("activo")) return;
+
+        if (e.key === "Escape") cerrarLightbox();
+        if (e.key === "ArrowLeft") cambiarFoto(-1);
+        if (e.key === "ArrowRight") cambiarFoto(1);
+      });
+
+      const lightbox = document.getElementById("lightbox");
+      if (lightbox) {
+        lightbox.addEventListener(
+          "touchstart",
+          (e) => {
+            if (e.changedTouches && e.changedTouches.length > 0) {
+              toqueInicioX = e.changedTouches[0].screenX;
+            }
+          },
+          { passive: true }
+        );
+
+        lightbox.addEventListener(
+          "touchend",
+          (e) => {
+            if (e.changedTouches && e.changedTouches.length > 0) {
+              const diferencia = e.changedTouches[0].screenX - toqueInicioX;
+              if (Math.abs(diferencia) > 45) {
+                cambiarFoto(diferencia < 0 ? 1 : -1);
+              }
+            }
+          },
+          { passive: true }
+        );
+      }
+    }
+
+    /**
+     * Inicio seguro de la página.
+     */
+    function iniciarPagina() {
+      inicializarPortada();
+      inicializarPilares();
+      inicializarVideo();
+      renderizarGaleria();
+      configurarEventosVisor();
+      configurarAnimacionesScroll();
+
+      try {
+        if (localStorage.getItem("vela_sabino_jacobo") === "encendida") {
+          actualizarEstadoVela(true);
+        }
+      } catch (error) {
+        /* Ignorar si el almacenamiento local no está disponible */
+      }
+    }
+
+    if (document.readyState === "loading") {
+      window.addEventListener("DOMContentLoaded", iniciarPagina);
+    } else {
+      iniciarPagina();
+    }
+  </script>
+</body>
+</html>
