@@ -170,7 +170,7 @@
             <img
               id="imgPortada"
               alt="Retrato de Sabino Germán Jacobo Zeballos"
-              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              class="w-full h-full object-cover object-top scale-125 transition-transform duration-700 group-hover:scale-[1.3]"
             />
           </div>
         </div>
@@ -219,21 +219,21 @@
           </div>
         </article>
 
-        <!-- Cuatro fotografías con solo descripción -->
+        <!-- Cuatro fotografías enfocadas en las personas -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-7 mt-12">
           <div class="bg-blanco border border-gris-linea shadow-sm overflow-hidden flex flex-col revelar">
             <div
               class="aspect-[4/3] w-full overflow-hidden bg-negro-carbon cursor-pointer group"
               role="button"
               tabindex="0"
-              aria-label="Ampliar fotografía en el campo"
+              aria-label="Ampliar fotografía de Sabino Germán"
               onclick="abrirLightboxPilar(0)"
               onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirLightboxPilar(0);}"
             >
               <img
                 id="imgPilarCampo"
-                alt="Sabino Germán Jacobo Zeballos en el campo"
-                class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                alt="Sabino Germán Jacobo Zeballos"
+                class="w-full h-full object-cover object-top scale-[1.35] transition-transform duration-700 group-hover:scale-[1.42]"
               />
             </div>
             <div class="p-6 border-t border-dorado/30 flex-1 flex items-center">
@@ -255,7 +255,7 @@
               <img
                 id="imgPilarNoble"
                 alt="Retrato de Sabino Germán Jacobo Zeballos"
-                class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                class="w-full h-full object-cover object-top scale-[1.25] transition-transform duration-700 group-hover:scale-[1.32]"
               />
             </div>
             <div class="p-6 border-t border-dorado/30 flex-1 flex items-center">
@@ -277,7 +277,7 @@
               <img
                 id="imgPilarNietas"
                 alt="Sabino Germán Jacobo Zeballos junto a sus cuatro nietas"
-                class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                class="w-full h-full object-cover object-top scale-[1.25] transition-transform duration-700 group-hover:scale-[1.32]"
               />
             </div>
             <div class="p-6 border-t border-dorado/30 flex-1 flex items-center">
@@ -299,12 +299,12 @@
               <img
                 id="imgPilarFamilia"
                 alt="Sabino Germán Jacobo Zeballos reunido con toda su familia"
-                class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
+                class="w-full h-full object-cover object-top scale-[1.25] transition-transform duration-700 group-hover:scale-[1.32]"
               />
             </div>
             <div class="p-6 border-t border-dorado/30 flex-1 flex items-center">
               <p class="text-sm sm:text-[15px] text-gris-texto leading-7">
-                Le gustaba mucho estar en familia, compartir las tardes en el campo y reunir a todos en las celebraciones que hoy se guardan como tesoros.
+                Le gustaba mucho estar en familia, compartir las tardes y reunir a todos en las celebraciones que hoy se guardan como tesoros.
               </p>
             </div>
           </div>
@@ -399,7 +399,7 @@
               playsinline
               preload="metadata"
               poster="foto9.jpg"
-              class="w-full h-full object-contain bg-negro-puro"
+              class="w-full h-full object-cover object-top scale-125 bg-negro-puro"
             >
               <source id="fuenteVideo" src="cumpleanos.mp4" type="video/mp4" />
               Tu navegador no permite reproducir este video.
@@ -716,7 +716,7 @@
         img.alt = foto.alt;
         img.loading = "lazy";
         img.className =
-          "w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105";
+          "w-full h-full object-cover object-top scale-125 transition-transform duration-700 group-hover:scale-[1.32]";
         img.onerror = function () {
           aplicarRespaldoSVG(this, foto.src, "Recuerdo " + (idx + 1));
         };
