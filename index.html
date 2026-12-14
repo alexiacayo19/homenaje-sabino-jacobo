@@ -635,16 +635,16 @@
 
   <script>
     const recuerdos = [
-      { src: "foto1.jpg", alt: "Fotografía conmemorativa 1 de Sabino Germán Jacobo Zeballos" },
-      { src: "foto2.jpg", alt: "Fotografía conmemorativa 2 de Sabino Germán Jacobo Zeballos" },
-      { src: "foto3.jpg", alt: "Fotografía conmemorativa 3 de Sabino Germán Jacobo Zeballos" },
-      { src: "foto4.jpg", alt: "Fotografía conmemorativa 4 de Sabino Germán Jacobo Zeballos" },
-      { src: "foto5.jpg", alt: "Fotografía conmemorativa 5 de Sabino Germán Jacobo Zeballos" },
-      { src: "foto6.jpg", alt: "Fotografía conmemorativa 6 de Sabino Germán Jacobo Zeballos" },
-      { src: "foto7.jpg", alt: "Fotografía conmemorativa 7 de Sabino Germán Jacobo Zeballos" },
-      { src: "foto8.jpg", alt: "Fotografía conmemorativa 8 de Sabino Germán Jacobo Zeballos" },
-      { src: "foto9.jpg", alt: "Fotografía conmemorativa 9 de Sabino Germán Jacobo Zeballos" },
-      { src: "foto10.jpg", alt: "Fotografía conmemorativa 10 de Sabino Germán Jacobo Zeballos" }
+      { src: "foto1.jpg", pos: "50% 18%", zoom: 1.08, alt: "Fotografía conmemorativa 1 de Sabino Germán Jacobo Zeballos" },
+      { src: "foto2.jpg", pos: "50% 20%", zoom: 1.06, alt: "Fotografía conmemorativa 2 de Sabino Germán Jacobo Zeballos" },
+      { src: "foto3.jpg", pos: "50% 22%", zoom: 1.06, alt: "Fotografía conmemorativa 3 de Sabino Germán Jacobo Zeballos" },
+      { src: "foto4.jpg", pos: "50% 20%", zoom: 1.06, alt: "Fotografía conmemorativa 4 de Sabino Germán Jacobo Zeballos" },
+      { src: "foto5.jpg", pos: "50% 22%", zoom: 1.06, alt: "Fotografía conmemorativa 5 de Sabino Germán Jacobo Zeballos" },
+      { src: "foto6.jpg", pos: "50% 20%", zoom: 1.06, alt: "Fotografía conmemorativa 6 de Sabino Germán Jacobo Zeballos" },
+      { src: "foto7.jpg", pos: "50% 22%", zoom: 1.06, alt: "Fotografía conmemorativa 7 de Sabino Germán Jacobo Zeballos" },
+      { src: "foto8.jpg", pos: "50% 20%", zoom: 1.06, alt: "Fotografía conmemorativa 8 de Sabino Germán Jacobo Zeballos" },
+      { src: "foto9.jpg", pos: "50% 18%", zoom: 1.08, alt: "Fotografía conmemorativa 9 de Sabino Germán Jacobo Zeballos" },
+      { src: "foto10.jpg", pos: "50% 22%", zoom: 1.06, alt: "Fotografía conmemorativa 10 de Sabino Germán Jacobo Zeballos" }
     ];
 
     const fotosPilares = [
@@ -754,11 +754,19 @@
         const marco = document.createElement("div");
         marco.className = "w-full h-full overflow-hidden bg-negro-carbon";
 
+        const pos = foto.pos || "50% 20%";
+        const zoom = foto.zoom || 1.06;
+        const zoomHover = (zoom + 0.04).toFixed(2);
+
         const img = document.createElement("img");
         img.alt = foto.alt;
         img.loading = "lazy";
+        img.style.objectPosition = pos;
+        img.style.setProperty("--zoom-base", zoom);
+        img.style.setProperty("--zoom-hover", zoomHover);
+        img.style.transform = `scale(${zoom})`;
         img.className =
-          "w-full h-full object-cover object-[50%_20%] scale-[1.08] transition-transform duration-700 group-hover:scale-[1.12]";
+          "w-full h-full object-cover transition-transform duration-700 group-hover:[transform:scale(var(--zoom-hover))]";
         img.onerror = function () {
           aplicarRespaldoSVG(this, foto.src, "Recuerdo " + (idx + 1));
         };
